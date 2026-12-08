@@ -4,268 +4,91 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Календарь рыбака 🎣</title>
-
+<meta name="theme-color" content="#09251f">
+<title>Календарь рыбака — Астана</title>
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #071a18;
-  color: #fff;
-}
-
-header {
-  text-align: center;
-  padding: 45px 15px;
-  background: linear-gradient(135deg, #064e3b, #071a18);
-}
-
-header h1 {
-  font-size: 36px;
-  color: #7dffb0;
-  margin-bottom: 10px;
-}
-
-header p {
-  color: #c2e8d4;
-}
-
-.container {
-  max-width: 900px;
-  margin: auto;
-  padding: 20px;
-}
-
-h2 {
-  color: #7dffb0;
-}
-
-.months {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-}
-
-.month {
-  background: #12352e;
-  border: 1px solid #28634e;
-  padding: 13px 5px;
-  color: white;
-  border-radius: 10px;
-  cursor: pointer;
-  font-size: 14px;
-}
-
-.month.active {
-  background: #37b878;
-  color: #041b10;
-  font-weight: bold;
-}
-
-.card {
-  background: #12352e;
-  padding: 18px;
-  border-radius: 14px;
-  margin: 13px 0;
-  border: 1px solid #28634e;
-}
-
-.card h3 {
-  color: #7dffb0;
-  margin-top: 0;
-}
-
-.status {
-  color: #ffd36a;
-  font-weight: bold;
-}
-
-.card p {
-  line-height: 1.6;
-  color: #d5e9df;
-}
-
-.shop {
-  background: linear-gradient(135deg, #145c40, #12352e);
-  padding: 25px;
-  border-radius: 16px;
-  margin-top: 30px;
-  text-align: center;
-  border: 1px solid #55bd86;
-}
-
-.shop h2 {
-  color: #a4ffc4;
-}
-
-.shop a {
-  display: inline-block;
-  background: #7dffb0;
-  color: #06351e;
-  text-decoration: none;
-  padding: 14px 24px;
-  border-radius: 10px;
-  font-weight: bold;
-  margin-top: 10px;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #8aa99a;
-  font-size: 13px;
-}
-
-.note {
-  color: #b8cfc3;
-  font-size: 13px;
-  line-height: 1.5;
-}
+:root{--bg:#071a16;--panel:#102d25;--panel2:#163b30;--green:#83f0ae;--muted:#b7cfc2;--gold:#ffd477}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% -10%,#1b6046 0,#071a16 48%);color:#f4fff8;font-family:Arial,sans-serif;min-height:100vh}
+header{text-align:center;padding:42px 16px 30px}
+.logo{font-size:42px}
+h1{font-size:clamp(29px,8vw,48px);margin:10px 0;color:var(--green)}
+header p{color:var(--muted);margin:8px 0}
+.wrap{max-width:920px;margin:auto;padding:0 16px 36px}
+h2{color:var(--green);margin:26px 0 14px}
+.months{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.month{background:var(--panel);color:#eafff1;border:1px solid #2b604b;border-radius:11px;padding:13px 5px;cursor:pointer}
+.month.active{background:var(--green);color:#082218;font-weight:bold;border-color:var(--green)}
+#monthTitle{margin-top:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid #2a5d49;border-radius:15px;padding:17px}
+.card h3{margin:0 0 10px;color:var(--green);font-size:20px}
+.status{font-weight:bold;color:var(--gold);margin:8px 0}
+.card p{line-height:1.5;color:#d9e9df;margin:8px 0}
+.tag{display:inline-block;background:#214b3b;border-radius:20px;padding:5px 9px;color:#d9ffe6;font-size:12px}
+.shop,.tip{margin-top:24px;padding:22px;border-radius:16px;background:linear-gradient(130deg,#174d37,#102d25);border:1px solid #4a9b70;text-align:center}
+.shop h2,.tip h2{margin-top:0}
+.shop p,.tip p{line-height:1.6;color:#e1f3e8}
+.link{display:inline-block;background:var(--green);color:#082218;text-decoration:none;font-weight:bold;padding:14px 20px;border-radius:10px;margin-top:8px}
+.note{font-size:13px;color:var(--muted)}
+footer{text-align:center;padding:22px;color:#8da99a;font-size:13px}
+@media(min-width:650px){.months{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
-
 <body>
-
 <header>
-  <h1>🎣 КАЛЕНДАРЬ РЫБАКА</h1>
-  <p>Узнай, когда лучше ловить рыбу!</p>
+  <div class="logo">🎣</div>
+  <h1>КАЛЕНДАРЬ РЫБАКА</h1>
+  <p>Подскажет, когда и на что ловить</p>
   <p>📍 Астана и окрестности</p>
 </header>
-
-<div class="container">
-
+<main class="wrap">
   <h2>📅 Выбери месяц</h2>
-
   <div class="months" id="months"></div>
-
-  <h2 id="monthTitle">Календарь рыбалки</h2>
-
-  <div id="fishList"></div>
-
-  <div class="shop">
-    <h2>🎣 Магазин для рыбаков</h2>
-    <p>
-      Ищешь качественные удилища?
-      Здесь можно посмотреть магазин товаров
-      для рыбалки и пикника!
-    </p>
-    <p><b>Рыбалка — качественные удилища и товары для рыбалки!</b></p>
-    <a href="https://2gis.kz/astana/geo/70000001019408219"
-       target="_blank">
-       ПЕРЕЙТИ В МАГАЗИН
-    </a>
-  </div>
-
-  <h2>💡 Совет рыбака</h2>
-  <div class="card">
-    <p>
-      🌅 Утром и вечером рыба часто активнее.
-      Следи за погодой, давлением и температурой воды.
-    </p>
-    <p>
-      Не забывай проверять действующие правила
-      рыболовства и сезонные ограничения.
-    </p>
-  </div>
-
-</div>
-
-<footer>
-  © 2026 Календарь рыбака 🎣
-  <p>Ни хвоста, ни чешуи!</p>
-</footer>
-
+  <h2 id="monthTitle">Рыбалка в этом месяце</h2>
+  <div class="grid" id="fishList"></div>
+  <section class="shop">
+    <h2>🎣 Удилища и товары для рыбалки</h2>
+    <p><strong>Здесь качественные удилища!</strong><br>Посмотри магазин и уточни наличие и характеристики товаров.</p>
+    <a class="link" href="https://2gis.kz/astana/geo/70000001019408219" target="_blank" rel="noopener">Открыть магазин в 2ГИС ↗</a>
+  </section>
+  <section class="tip">
+    <h2>💡 Совет рыбака</h2>
+    <p>Рыба часто активнее на рассвете и перед закатом, но клёв зависит от погоды, температуры воды, водоёма и сезона. Проверяй местные правила и ограничения на вылов, особенно в период нереста.</p>
+    <p class="note">Календарь дает общие ориентиры, а не гарантию клёва. Учитывай действующие правила рыболовства Казахстана.</p>
+  </section>
+</main>
+<footer>© 2026 Календарь рыбака · Ни хвоста, ни чешуи!</footer>
 <script>
-
-const months = [
-"Январь", "Февраль", "Март",
-"Апрель", "Май", "Июнь",
-"Июль", "Август", "Сентябрь",
-"Октябрь", "Ноябрь", "Декабрь"
+const months=["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
+const fish=[
+{name:"Окунь",emoji:"🐟",months:[3,4,5,6,7,8,9],bait:"Червь, опарыш; небольшие блёсны и силиконовые приманки.",advice:"Ищи участки с укрытиями и перепадами глубины."},
+{name:"Щука",emoji:"🐊",months:[3,4,5,8,9,10],bait:"Колеблющиеся блёсны, воблеры и силиконовые приманки.",advice:"Весной и осенью часто перспективны прохладные периоды. Учитывай нерестовые запреты."},
+{name:"Плотва",emoji:"🐠",months:[3,4,5,8,9],bait:"Опарыш, червь, тесто или хлеб.",advice:"Попробуй небольшую наживку и прикормку без перекорма."},
+{name:"Карась",emoji:"🐡",months:[4,5,6,7,8],bait:"Червь, опарыш, тесто или кукуруза.",advice:"В тёплую погоду проверяй тихие, прогреваемые участки."},
+{name:"Судак",emoji:"🐟",months:[4,5,6,8,9],bait:"Силиконовые приманки, джиг и воблеры.",advice:"Обращай внимание на глубину, течение и каменистое дно."},
+{name:"Ёрш",emoji:"🐟",months:[0,1,2,3,9,10,11],bait:"Мотыль, опарыш и небольшой кусочек червя.",advice:"Чаще держится у дна; используй небольшую наживку и чувствительную снасть."},
+{name:"Краснопёрка",emoji:"🐠",months:[4,5,6,7,8],bait:"Опарыш, червь, тесто, хлеб и небольшая кукуруза.",advice:"Ищи её возле водной растительности на спокойных, прогретых участках."},
+{name:"Лещ",emoji:"🐟",months:[4,5,6,7,8,9],bait:"Червь, опарыш, мотыль, перловка и тесто.",advice:"Лови у дна; прикормка с умеренным количеством растительных и животных компонентов может помочь."},
+{name:"Сазан",emoji:"🐟",months:[4,5,6,7,8,9],bait:"Кукуруза, горох, варёный картофель, бойлы и червь.",advice:"Ищи глубокие участки рядом с ямами и русловыми бровками."},
+{name:"Карп",emoji:"🐟",months:[4,5,6,7,8,9],bait:"Кукуруза, горох, перловка, тесто и бойлы.",advice:"В тёплой воде проверяй участки с мягким дном и растительностью."},
+{name:"Пелядь",emoji:"🐟",months:[0,1,2,3,9,10,11],bait:"Мотыль, опарыш и небольшие натуральные наживки; учитывай особенности конкретного водоёма.",advice:"Пелядь — холодноводная рыба; сроки активности и разрешённые способы ловли сильно зависят от водоёма."},
+{name:"Толстолобик",emoji:"🐟",months:[5,6,7,8],bait:"Специальные растительные насадки и планктонные смеси, предназначенные для толстолобика.",advice:"Обычно активнее в тёплой воде. Уточняй местные правила и разрешённые снасти для конкретного водоёма."}
 ];
-
-const fish = [
-{
- name: "🐟 Окунь",
- best: [4,5,6,7,8,9],
- bait: "Червь, опарыш, мелкие блесны и небольшие силиконовые приманки.",
- tip: "Особенно интересен весной и осенью."
-},
-{
- name: "🐊 Щука",
- best: [3,4,5,8,9,10],
- bait: "Колеблющиеся блесны, воблеры и силиконовые приманки.",
- tip: "Хорошие периоды — весна и осень, с учетом нерестовых запретов."
-},
-{
- name: "🐠 Плотва",
- best: [3,4,5,8,9],
- bait: "Опарыш, червь, тесто и хлеб.",
- tip: "Весной и осенью часто хорошо реагирует на небольшую наживку."
-},
-{
- name: "🐡 Карась",
- best: [4,5,6,7,8],
- bait: "Червь, опарыш и тесто.",
- tip: "Наиболее интересный период — конец весны и лето."
-},
-{
- name: "🐟 Судак",
- best: [4,5,6,8,9],
- bait: "Силиконовые приманки, небольшие рыбки и воблеры.",
- tip: "Часто активен на рассвете и в вечерние часы."
+const monthsBox=document.getElementById("months"),fishList=document.getElementById("fishList"),monthTitle=document.getElementById("monthTitle");
+function showMonth(i){
+ monthTitle.textContent="🎣 "+months[i]+": кого и на что ловить";
+ fishList.innerHTML="";
+ fish.forEach(f=>{
+  const active=f.months.includes(i);
+  const card=document.createElement("article");card.className="card";
+  card.innerHTML=`<h3>${f.emoji} ${f.name}</h3><div class="status">${active?"🟢 Часто перспективный период":"🟡 Клёв может быть менее стабильным"}</div><p><b>На что ловить:</b><br>${f.bait}</p><p><b>Совет:</b><br>${f.advice}</p><span class="tag">${active?"Сезонный ориентир":"Зависит от условий"}</span>`;
+  fishList.appendChild(card);
+ });
+ document.querySelectorAll(".month").forEach((b,j)=>b.classList.toggle("active",j===i));
 }
-];
-
-const monthsBox = document.getElementById("months");
-const fishList = document.getElementById("fishList");
-const monthTitle = document.getElementById("monthTitle");
-
-function showMonth(index) {
-
-  monthTitle.textContent =
-    "🎣 Рыбалка в месяце: " + months[index];
-
-  fishList.innerHTML = "";
-
-  fish.forEach(f => {
-
-    let active = f.best.includes(index);
-
-    fishList.innerHTML += `
-      <div class="card">
-        <h3>${f.name}</h3>
-        <p class="status">
-          ${active ? "🟢 Хороший период" : "🟡 Активность зависит от условий"}
-        </p>
-        <p><b>На что ловить:</b><br>${f.bait}</p>
-        <p><b>Совет:</b><br>${f.tip}</p>
-      </div>
-    `;
-  });
-
-  document.querySelectorAll(".month").forEach((b,i) => {
-    b.classList.toggle("active", i === index);
-  });
-}
-
-months.forEach((m,i) => {
-  const button = document.createElement("button");
-  button.className = "month";
-  button.textContent = m;
-
-  button.onclick = () => showMonth(i);
-
-  monthsBox.appendChild(button);
-});
-
+months.forEach((m,i)=>{const b=document.createElement("button");b.className="month";b.textContent=m;b.addEventListener("click",()=>showMonth(i));monthsBox.appendChild(b)});
 showMonth(new Date().getMonth());
-
 </script>
-
 </body>
 </html>
