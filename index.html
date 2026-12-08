@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>алишка сайт первый</title>
+<title>Календарь рыбака 🎣</title>
 
 <style>
 * {
@@ -13,88 +13,259 @@
 
 body {
   margin: 0;
-  height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: #050505;
-  color: white;
   font-family: Arial, sans-serif;
-  overflow: hidden;
+  background: #071a18;
+  color: #fff;
 }
 
-body::before {
-  content: "";
-  position: absolute;
-  width: 350px;
-  height: 350px;
-  background: #00ff8840;
-  filter: blur(120px);
-  border-radius: 50%;
+header {
+  text-align: center;
+  padding: 45px 15px;
+  background: linear-gradient(135deg, #064e3b, #071a18);
+}
+
+header h1 {
+  font-size: 36px;
+  color: #7dffb0;
+  margin-bottom: 10px;
+}
+
+header p {
+  color: #c2e8d4;
 }
 
 .container {
-  position: relative;
-  text-align: center;
-  padding: 40px 20px;
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
 }
 
-h1 {
-  font-size: clamp(38px, 9vw, 85px);
-  color: #00ff88;
-  text-shadow: 0 0 15px #00ff88,
-               0 0 40px #00ff88;
-  animation: glow 2s infinite alternate;
+h2 {
+  color: #7dffb0;
 }
 
-p {
-  color: #aaa;
-  letter-spacing: 5px;
+.months {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.month {
+  background: #12352e;
+  border: 1px solid #28634e;
+  padding: 13px 5px;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
   font-size: 14px;
 }
 
-button {
+.month.active {
+  background: #37b878;
+  color: #041b10;
+  font-weight: bold;
+}
+
+.card {
+  background: #12352e;
+  padding: 18px;
+  border-radius: 14px;
+  margin: 13px 0;
+  border: 1px solid #28634e;
+}
+
+.card h3 {
+  color: #7dffb0;
+  margin-top: 0;
+}
+
+.status {
+  color: #ffd36a;
+  font-weight: bold;
+}
+
+.card p {
+  line-height: 1.6;
+  color: #d5e9df;
+}
+
+.shop {
+  background: linear-gradient(135deg, #145c40, #12352e);
+  padding: 25px;
+  border-radius: 16px;
   margin-top: 30px;
-  padding: 15px 35px;
-  background: transparent;
-  border: 2px solid #00ff88;
-  color: #00ff88;
-  font-size: 17px;
-  cursor: pointer;
-  transition: .3s;
+  text-align: center;
+  border: 1px solid #55bd86;
 }
 
-button:hover {
-  background: #00ff88;
-  color: black;
-  box-shadow: 0 0 30px #00ff88;
+.shop h2 {
+  color: #a4ffc4;
 }
 
-@keyframes glow {
-  from {
-    text-shadow: 0 0 10px #00ff88;
-  }
-  to {
-    text-shadow: 0 0 30px #00ff88,
-                 0 0 60px #00ff88;
-  }
+.shop a {
+  display: inline-block;
+  background: #7dffb0;
+  color: #06351e;
+  text-decoration: none;
+  padding: 14px 24px;
+  border-radius: 10px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #8aa99a;
+  font-size: 13px;
+}
+
+.note {
+  color: #b8cfc3;
+  font-size: 13px;
+  line-height: 1.5;
 }
 </style>
 </head>
 
 <body>
 
+<header>
+  <h1>🎣 КАЛЕНДАРЬ РЫБАКА</h1>
+  <p>Узнай, когда лучше ловить рыбу!</p>
+  <p>📍 Астана и окрестности</p>
+</header>
+
 <div class="container">
-  <p>я крутой </p>
 
-  <h1>бисмас через нескрлько дней </h1>
+  <h2>📅 Выбери месяц</h2>
 
-  <p>сигмо</p>
+  <div class="months" id="months"></div>
 
-  <button onclick="alert('Абока я крутой мид гейм')">
-    ВОЙТИ
-  </button>
+  <h2 id="monthTitle">Календарь рыбалки</h2>
+
+  <div id="fishList"></div>
+
+  <div class="shop">
+    <h2>🎣 Магазин для рыбаков</h2>
+    <p>
+      Ищешь качественные удилища?
+      Здесь можно посмотреть магазин товаров
+      для рыбалки и пикника!
+    </p>
+    <p><b>Рыбалка — качественные удилища и товары для рыбалки!</b></p>
+    <a href="https://2gis.kz/astana/geo/70000001019408219"
+       target="_blank">
+       ПЕРЕЙТИ В МАГАЗИН
+    </a>
+  </div>
+
+  <h2>💡 Совет рыбака</h2>
+  <div class="card">
+    <p>
+      🌅 Утром и вечером рыба часто активнее.
+      Следи за погодой, давлением и температурой воды.
+    </p>
+    <p>
+      Не забывай проверять действующие правила
+      рыболовства и сезонные ограничения.
+    </p>
+  </div>
+
 </div>
+
+<footer>
+  © 2026 Календарь рыбака 🎣
+  <p>Ни хвоста, ни чешуи!</p>
+</footer>
+
+<script>
+
+const months = [
+"Январь", "Февраль", "Март",
+"Апрель", "Май", "Июнь",
+"Июль", "Август", "Сентябрь",
+"Октябрь", "Ноябрь", "Декабрь"
+];
+
+const fish = [
+{
+ name: "🐟 Окунь",
+ best: [4,5,6,7,8,9],
+ bait: "Червь, опарыш, мелкие блесны и небольшие силиконовые приманки.",
+ tip: "Особенно интересен весной и осенью."
+},
+{
+ name: "🐊 Щука",
+ best: [3,4,5,8,9,10],
+ bait: "Колеблющиеся блесны, воблеры и силиконовые приманки.",
+ tip: "Хорошие периоды — весна и осень, с учетом нерестовых запретов."
+},
+{
+ name: "🐠 Плотва",
+ best: [3,4,5,8,9],
+ bait: "Опарыш, червь, тесто и хлеб.",
+ tip: "Весной и осенью часто хорошо реагирует на небольшую наживку."
+},
+{
+ name: "🐡 Карась",
+ best: [4,5,6,7,8],
+ bait: "Червь, опарыш и тесто.",
+ tip: "Наиболее интересный период — конец весны и лето."
+},
+{
+ name: "🐟 Судак",
+ best: [4,5,6,8,9],
+ bait: "Силиконовые приманки, небольшие рыбки и воблеры.",
+ tip: "Часто активен на рассвете и в вечерние часы."
+}
+];
+
+const monthsBox = document.getElementById("months");
+const fishList = document.getElementById("fishList");
+const monthTitle = document.getElementById("monthTitle");
+
+function showMonth(index) {
+
+  monthTitle.textContent =
+    "🎣 Рыбалка в месяце: " + months[index];
+
+  fishList.innerHTML = "";
+
+  fish.forEach(f => {
+
+    let active = f.best.includes(index);
+
+    fishList.innerHTML += `
+      <div class="card">
+        <h3>${f.name}</h3>
+        <p class="status">
+          ${active ? "🟢 Хороший период" : "🟡 Активность зависит от условий"}
+        </p>
+        <p><b>На что ловить:</b><br>${f.bait}</p>
+        <p><b>Совет:</b><br>${f.tip}</p>
+      </div>
+    `;
+  });
+
+  document.querySelectorAll(".month").forEach((b,i) => {
+    b.classList.toggle("active", i === index);
+  });
+}
+
+months.forEach((m,i) => {
+  const button = document.createElement("button");
+  button.className = "month";
+  button.textContent = m;
+
+  button.onclick = () => showMonth(i);
+
+  monthsBox.appendChild(button);
+});
+
+showMonth(new Date().getMonth());
+
+</script>
 
 </body>
 </html>
