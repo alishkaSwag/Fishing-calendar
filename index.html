@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>алишка сайт первый</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #050505;
+  color: white;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  background: #00ff8840;
+  filter: blur(120px);
+  border-radius: 50%;
+}
+
+.container {
+  position: relative;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+h1 {
+  font-size: clamp(38px, 9vw, 85px);
+  color: #00ff88;
+  text-shadow: 0 0 15px #00ff88,
+               0 0 40px #00ff88;
+  animation: glow 2s infinite alternate;
+}
+
+p {
+  color: #aaa;
+  letter-spacing: 5px;
+  font-size: 14px;
+}
+
+button {
+  margin-top: 30px;
+  padding: 15px 35px;
+  background: transparent;
+  border: 2px solid #00ff88;
+  color: #00ff88;
+  font-size: 17px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+button:hover {
+  background: #00ff88;
+  color: black;
+  box-shadow: 0 0 30px #00ff88;
+}
+
+@keyframes glow {
+  from {
+    text-shadow: 0 0 10px #00ff88;
+  }
+  to {
+    text-shadow: 0 0 30px #00ff88,
+                 0 0 60px #00ff88;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <p>я крутой </p>
+
+  <h1>бисмас через нескрлько дней </h1>
+
+  <p>сигмо</p>
+
+  <button onclick="alert('Абока я крутой мид гейм')">
+    ВОЙТИ
+  </button>
+</div>
+
+</body>
+</html>
